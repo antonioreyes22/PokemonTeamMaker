@@ -1,0 +1,28 @@
+  <ul class="teamList">
+    <li *ngFor="let l of lista; index as i">
+      <div *ngIf="mostrarAgregar[i]" class="bttn agregarPos"><button (click)="agregar(i)">Agregar casilla</button></div>
+      <div *ngIf="mostrarEliminar[i]" class="bttn eliminarPos"><button (click)="eliminar(i)">Eliminar casilla</button></div>
+      <div *ngIf="mostrarDeleteTeam[i]" class="bttn eliminarPos"><button (click)="deleteTeam(i)">Eliminar equipo</button></div>
+      <div class="bttn randomPos"><button (click)="getRandomTeam(i)">Random</button></div>
+      <div class="pokemonList">
+      <ul>
+        <li *ngFor="let c of l; index as j">
+            <div class="casilla" (click)="changeMostrar(c, i)" [ngStyle]="{
+            'background-image': c.imagen ? 'url(' + c.imagen + ')' : 'none'}"></div>
+        </li>
+      </ul>
+      </div>
+    </li>
+  </ul>
+
+<div class="bttn newteamPos"><button (click)="newTeam()">Nuevo equipo</button></div>
+
+<div *ngIf="mostrar" class="mosaic" [style.gridTemplateColumns]="'repeat(' + gridSize +', 1fr)'">
+  <img *ngFor="let img of images" [src]="img" (click)="choosePkmn(img)">
+</div>
+
+<!--
+<div *ngIf="mostrar" class="mosaic" [style.gridTemplateColumns]="'repeat(' + gridSize +', 1fr)'" [style.left.px]="posCasilla === 0 ? 200 : 200+(posCasilla)*105">
+  <img *ngFor="let img of images" [src]="img" (click)="choosePkmn(img)">
+</div>
+-->

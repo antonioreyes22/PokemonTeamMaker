@@ -1,0 +1,108 @@
+
+.teamList li{
+    margin-top: 50px;
+}
+
+.casilla{
+    height: 50px;
+    width: 50px;
+    border-style: solid;
+    border-color: black;
+    margin-left: 50px;
+    background-size: cover;
+}
+
+.casilla:hover{
+    background-color: grey;
+    cursor: pointer;
+}
+
+.pokemonList ul{
+    display: flex;
+    list-style: none;
+    position: absolute;
+    margin-left: 80px;
+    margin-top: 90px;
+    height: 0px;
+    width: 0px;
+    left: calc(50% - 450px);
+    transform: translateX(-50%);
+    /* border: 1px solid black; <-- rarete esto  */
+}
+
+.mosaic{
+    display: grid;
+    gap: 4px;
+    border: 3px solid black;
+    background-color: rgb(158, 158, 158);
+    position: fixed;
+    padding: 5px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    justify-content: center
+}
+
+
+.mosaic img{
+    width: 70px;
+    height: 70px;
+}
+
+.mosaic img:hover{
+
+    background-color: grey;
+}
+
+.bttn{
+
+    margin-top: 100px;
+}
+
+.bttn button{
+
+    width: 200px;
+    background-color: rgb(198, 198, 198);
+    color: black;
+    border-color: rgb(0, 0, 0);
+}
+
+.bttn button:hover{
+    background-color: rgb(95, 95, 95);
+    color: white;
+    border-color: white;
+}
+
+.agregarPos button{
+    position: absolute;
+    margin-top: 100px;
+    transform: translateX(-50%);
+    left: calc(50% - 240px);
+}
+
+.eliminarPos button{
+    position: absolute;
+    margin-top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.randomPos button{
+    position: absolute;
+    margin-top: 100px;
+    margin-left: 250px;
+    transform: translateX(-50%);
+    left: calc(50% + -10px);
+}
+
+.newteamPos{
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+    justify-content: center;
+}
+
+

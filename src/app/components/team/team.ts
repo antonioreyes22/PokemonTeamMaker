@@ -9,20 +9,65 @@ import { Component, ViewChild } from '@angular/core';
 })
 export class Team {
 
-  lista: any[][] = [];
-  images: string[] = [];
+  lista: any[][] = [];  // Equipos pokemon | filas = equipos | columnas = casillas
+
+  images: string[] = []; // todos los pokemon
+  firered: string[] = [];
+  leafgreen: string[] = [];
+  ruby: string[] = [];
+  sapphire: string[] = [];
+  emerald: string[] = [];
+  kanto: string[] = [];
+  hoenn: string[] = [];
+  currentPkmn: string[] = [];
+
   mostrar: boolean = false;
   mostrarAgregar: boolean[] = [];
   mostrarEliminar: boolean[] = [];
   mostrarDeleteTeam: boolean[] = [];
   casillaActual: any;
   posCasilla: number = 0;
+  pkmnGameList: string[] = ["Pokemon Fire Red",
+                            "Pokemon Leaf Green",
+                            "Pokemon Ruby",
+                            "Pokemon Sapphire",
+                            "Pokemon Emerald",
+                            "Any"];
+  openMenu: boolean[] = [];
+  videoGameList: string[] = [];
 
-  
   constructor() {
-    this.images = Array.from({ length: 151 }, (_, i) =>
+    this.images = Array.from({ length: 386 }, (_, i) =>
       `pkmn/${i + 1}.png`
+    ); 
+
+    this.firered = Array.from({ length: 12 }, (_, i) =>
+      `firered/${i + 1}.png`
+    ); 
+
+    this.leafgreen = Array.from({ length: 12 }, (_, i) =>
+      `leafgreen/${i + 1}.png`
     );
+    
+    this.ruby = Array.from({ length: 8 }, (_, i) =>
+      `ruby/${i + 1}.png`
+    ); 
+
+    this.sapphire = Array.from({ length: 8 }, (_, i) =>
+      `sapphire/${i + 1}.png`
+    ); 
+
+    this.emerald = Array.from({ length: 43 }, (_, i) =>
+      `emerald/${i + 1}.png`
+    );
+
+    this.kanto = Array.from({ length: 127 }, (_, i) =>
+      `kanto/${i + 1}.png`
+    ); 
+
+    this.hoenn = Array.from({ length: 188 }, (_, i) =>
+      `hoenn/${i + 1}.png`
+    ); 
   }
 
   get gridSize(): number {
@@ -81,6 +126,7 @@ export class Team {
     this.mostrarAgregar.push(true);
     this.mostrarEliminar.push(false);
     this.mostrarDeleteTeam.push(true);
+    this.videoGameList.push(this.pkmnGameList[this.pkmnGameList.length-1]);
   }
 
   deleteTeam(posLista: number){
@@ -88,6 +134,7 @@ export class Team {
     this.mostrarAgregar.splice(posLista, 1);
     this.mostrarEliminar.splice(posLista, 1);
     this.mostrarDeleteTeam.splice(posLista, 1);
+    this.videoGameList.splice(posLista, 1);
   }
 
   getRandomTeam(posLista: number)
@@ -107,5 +154,39 @@ export class Team {
         this.lista[posLista][i].imagen =  `pkmn/${aux}.png`;
       }
 
+  }
+
+  clickOpenMenu(posLista: number)
+  {
+    this.openMenu[posLista] = !this.openMenu[posLista];
+  }
+
+  chooseGame(posLista: number, posGame: number)
+  {
+    this.videoGameList[posLista] = this.pkmnGameList[posGame];
+    this.openMenu[posLista] = false;
+  }
+
+  get imagesToShow(): string[]
+  {
+    switch(this.videoGameList[this.posCasilla])
+    {
+      case "Pokemon Fire Red":
+        return this.kanto.concat(this.firered);
+        break;
+
+      case "Pokemon Leaf Green":
+        return this.kanto.concat(this.leafgreen);
+
+      case "Pokemon Ruby":
+        return this.hoenn.concat(this.ruby);
+
+      case "Pokemon Sapphire":
+        return this.hoenn.concat(this.sapphire);
+
+      case "Pokemon Emerald":
+        return this.hoenn.concat(this.emerald);
+    }
+      return this.images;
   }
 }

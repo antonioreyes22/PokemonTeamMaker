@@ -1,5 +1,13 @@
   <ul class="teamList">
     <li *ngFor="let l of lista; index as i">
+          <div class="pkmnGame">
+        <button (click)="clickOpenMenu(i)">{{videoGameList[i]}}</button> 
+        <ul *ngIf="openMenu[i]" class="pkmnGame">
+          <li *ngFor="let currentGame of pkmnGameList; index as gameIndex" (click)="chooseGame(i, gameIndex)">
+            {{currentGame}}
+          </li>
+        </ul>
+      </div>
       <div *ngIf="mostrarAgregar[i]" class="bttn agregarPos"><button (click)="agregar(i)">Agregar casilla</button></div>
       <div *ngIf="mostrarEliminar[i]" class="bttn eliminarPos"><button (click)="eliminar(i)">Eliminar casilla</button></div>
       <div *ngIf="mostrarDeleteTeam[i]" class="bttn eliminarPos"><button (click)="deleteTeam(i)">Eliminar equipo</button></div>
@@ -18,7 +26,7 @@
 <div class="bttn newteamPos"><button (click)="newTeam()">Nuevo equipo</button></div>
 
 <div *ngIf="mostrar" class="mosaic" [style.gridTemplateColumns]="'repeat(' + gridSize +', 1fr)'">
-  <img *ngFor="let img of images" [src]="img" (click)="choosePkmn(img)">
+  <img *ngFor="let img of imagesToShow" [src]="img" (click)="choosePkmn(img)">
 </div>
 
 <!--

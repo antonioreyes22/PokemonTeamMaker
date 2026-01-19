@@ -227,23 +227,47 @@ export class Team {
   {
     let listaAux = this.lista[posLista];
     let videogameAux = this.videoGameList[posLista];
+    let agregarAux = this.mostrarAgregar[posLista];
+    let eliminarAux = this.mostrarEliminar[posLista];
+    let deleteAux = this.mostrarDeleteTeam[posLista];
 
     this.lista[posLista] = this.lista[posLista-1];
     this.lista[posLista-1] = listaAux;
 
     this.videoGameList[posLista] = this.videoGameList[posLista-1];
     this.videoGameList[posLista-1] = videogameAux;
+
+    this.mostrarAgregar[posLista] = this.mostrarAgregar[posLista-1];
+    this.mostrarAgregar[posLista-1] = agregarAux;
+
+    this.mostrarEliminar[posLista] = this.mostrarEliminar[posLista-1];
+    this.mostrarEliminar[posLista-1] = eliminarAux;
+
+    this.mostrarDeleteTeam[posLista] = this.mostrarDeleteTeam[posLista-1];
+    this.mostrarDeleteTeam[posLista-1] = deleteAux;
   }
 
   changePositionDown(posLista: number)
   {
     let listaAux = this.lista[posLista];
     let videogameAux = this.videoGameList[posLista];
+    let agregarAux = this.mostrarAgregar[posLista];
+    let eliminarAux = this.mostrarEliminar[posLista];
+    let deleteAux = this.mostrarDeleteTeam[posLista];
 
     this.lista[posLista] = this.lista[posLista+1];
     this.lista[posLista+1] = listaAux;
 
     this.videoGameList[posLista] = this.videoGameList[posLista+1];
     this.videoGameList[posLista+1] = videogameAux;
+
+    this.mostrarAgregar[posLista] = this.mostrarAgregar[posLista+1];
+    this.mostrarAgregar[posLista+1] = agregarAux;
+
+    this.mostrarEliminar[posLista] = this.mostrarEliminar[posLista+1];
+    this.mostrarEliminar[posLista+1] = eliminarAux;
+
+    this.mostrarDeleteTeam[posLista] = this.mostrarDeleteTeam[posLista+1];
+    this.mostrarDeleteTeam[posLista+1] = deleteAux;
   }
 }

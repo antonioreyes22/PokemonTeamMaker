@@ -20,17 +20,13 @@
         </li>
       </ul>
       </div>
+      <div *ngIf="showUpArrow[i]" class="arrow-up" (click)="changePositionUp(i)">&#8593;</div>
+      <div *ngIf="showDownArrow[i]" class="arrow-down" (click)="changePositionDown(i)">&#8595;</div>
     </li>
   </ul>
 
 <div class="bttn newteamPos"><button (click)="newTeam()">Nuevo equipo</button></div>
 
-<div *ngIf="mostrar" class="mosaic" [style.gridTemplateColumns]="'repeat(' + gridSize +', 1fr)'">
+<div *ngIf="mostrar" class="mosaic">
   <img *ngFor="let img of imagesToShow" [src]="img" (click)="choosePkmn(img)">
 </div>
-
-<!--
-<div *ngIf="mostrar" class="mosaic" [style.gridTemplateColumns]="'repeat(' + gridSize +', 1fr)'" [style.left.px]="posCasilla === 0 ? 200 : 200+(posCasilla)*105">
-  <img *ngFor="let img of images" [src]="img" (click)="choosePkmn(img)">
-</div>
--->

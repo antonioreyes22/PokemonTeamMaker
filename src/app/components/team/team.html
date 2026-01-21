@@ -20,8 +20,8 @@
         </li>
       </ul>
       </div>
-      <div *ngIf="showUpArrow[i]" class="arrow-up" (click)="changePositionUp(i)">&#8593;</div>
-      <div *ngIf="showDownArrow[i]" class="arrow-down" (click)="changePositionDown(i)">&#8595;</div>
+      <div *ngIf="showUpArrow[i]" class="arrow-up" (click)="changePosition(i, 'up')">&#8593;</div>
+      <div *ngIf="showDownArrow[i]" class="arrow-down" (click)="changePosition(i, 'down')">&#8595;</div>
     </li>
   </ul>
 

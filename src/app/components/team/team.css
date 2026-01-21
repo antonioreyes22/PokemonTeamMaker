@@ -59,6 +59,7 @@
 
     background-color: rgba(23, 49, 178, 0.645);
     border: solid 0.5px yellow;
+    cursor: pointer;
 }
 
 .bttn{
@@ -78,6 +79,7 @@
     background-color: rgb(95, 95, 95);
     color: white;
     border-color: white;
+    cursor: pointer;
 }
 
 .agregarPos button{
@@ -132,12 +134,13 @@
 .pkmnGame ul{
     position: absolute;
     z-index: 1;
-    background-color: grey;
+    background-color: rgb(117, 117, 117);
     align-items: center;
     justify-content: center;
     top: 20px;
     transform: translateX(-50%);
     left: calc(50% + -500px);
+    width: 201px;
 }
 
 .pkmnGame li{
@@ -146,12 +149,15 @@
     padding: 0px;
     color: rgb(225, 230, 91);
     padding: 10px;
+    font-size: 14px;
+    border: solid 1px white;
 }
 
 .pkmnGame li:hover{
 
     background-color: rgb(99, 99, 99);
     color: rgb(188, 192, 74);
+    cursor: pointer;
 }
 
 
@@ -160,6 +166,7 @@
     background-color: rgb(95, 95, 95);
     color: white;
     border-color: white;
+    cursor: pointer;
 }
 
 .arrow-up{
@@ -199,6 +206,7 @@
     background-color: rgb(95, 95, 95);
     color: white;
     border-color: white;
+    cursor: pointer;
 }
 
 .arrow-down:hover{
@@ -206,6 +214,7 @@
     background-color: rgb(95, 95, 95);
     color: white;
     border-color: white;
+    cursor: pointer;
 }
 
 

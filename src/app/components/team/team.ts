@@ -19,6 +19,7 @@ export class Team {
   emerald: string[] = []; // Pokemon Ex. de Esmeralda
   kanto: string[] = []; // Pokemon de Kanto compartidos
   hoenn: string[] = []; // Pokemon de Hoenn compartidos
+  colosseum: string[] = []; // Pokemon de Aura (Pokemon Colosseum)
 
   mostrar: boolean = false;
   mostrarAgregar: boolean[] = []; // Activar/Desactivar boton de agregar
@@ -31,6 +32,7 @@ export class Team {
                             "Pokemon Ruby",
                             "Pokemon Sapphire",
                             "Pokemon Emerald",
+                            "Pokemon Colosseum",
                             "Any"];
   openMenu: boolean[] = []; // Abrir menú de videojuegos
   videoGameList: string[] = []; // Videojuego de cada equipo
@@ -46,6 +48,7 @@ export class Team {
     this.ruby = this.rellenarLista("ruby", 8);
     this.sapphire = this.rellenarLista("sapphire", 8);
     this.emerald = this.rellenarLista("emerald", 43);
+    this.colosseum = this.rellenarLista("colosseum", 63);
   }
 
   rellenarLista(pkmnName:string ,size: number): string[]{
@@ -150,7 +153,7 @@ export class Team {
 
     for(let i=0; i<6; i++)
       {
-        aux = Math.floor(Math.random() * this.imagesToShow.length) + 1;
+        aux = Math.floor(Math.random() * this.imagesToShow.length);
         this.lista[posLista][i].imagen =  concatString[aux];
       }
   }
@@ -175,23 +178,16 @@ export class Team {
     {
       case "Pokemon Fire Red":
         return this.kanto.concat(this.firered);
-        break;
-
       case "Pokemon Leaf Green":
         return this.kanto.concat(this.leafgreen);
-        break;
-
       case "Pokemon Ruby":
         return this.hoenn.concat(this.ruby);
-        break;
-
       case "Pokemon Sapphire":
         return this.hoenn.concat(this.sapphire);
-        break;
-
       case "Pokemon Emerald":
         return this.hoenn.concat(this.emerald);
-        break;
+        case "Pokemon Colosseum":
+          return this.colosseum;
     }
       return this.images;
   }
@@ -201,29 +197,16 @@ export class Team {
     if(posLista < (this.lista.length-1)) // No es el ultimo equipo
     {
       this.showDownArrow[posLista] = true;
-
-      if(posLista > 0) // No es el primer equipo
-      {
-        this.showUpArrow[posLista] = true;
-      }
-      else  // Es el primer equipo
-        {
-          this.showUpArrow[posLista] = false;
-        }
+      this.showUpArrow[posLista] = posLista > 0;
     }
     else  // Es el ultimo equipo
       {
         this.showDownArrow[posLista] = false;
-
-        if(this.lista.length > 1) // Hay mas de un equipo
-          {
-            this.showUpArrow[posLista] = true;
-          }
-          else this.showUpArrow[posLista] = false;  // Hay solo un equipo    
+        this.showUpArrow[posLista] = this.lista.length > 1; 
       }
   }
 
-  changePositionUp(posLista: number)
+  changePosition(posLista: number, direction: string)
   {
     let listaAux = this.lista[posLista];
     let videogameAux = this.videoGameList[posLista];
@@ -231,43 +214,25 @@ export class Team {
     let eliminarAux = this.mostrarEliminar[posLista];
     let deleteAux = this.mostrarDeleteTeam[posLista];
 
-    this.lista[posLista] = this.lista[posLista-1];
-    this.lista[posLista-1] = listaAux;
+    let directionNumber = 0;
 
-    this.videoGameList[posLista] = this.videoGameList[posLista-1];
-    this.videoGameList[posLista-1] = videogameAux;
+    if(direction == "up")
+      directionNumber = -1;
+    else directionNumber = +1;
 
-    this.mostrarAgregar[posLista] = this.mostrarAgregar[posLista-1];
-    this.mostrarAgregar[posLista-1] = agregarAux;
+    this.lista[posLista] = this.lista[posLista+directionNumber];
+    this.lista[posLista+directionNumber] = listaAux;
 
-    this.mostrarEliminar[posLista] = this.mostrarEliminar[posLista-1];
-    this.mostrarEliminar[posLista-1] = eliminarAux;
+    this.videoGameList[posLista] = this.videoGameList[posLista+directionNumber];
+    this.videoGameList[posLista+directionNumber] = videogameAux;
 
-    this.mostrarDeleteTeam[posLista] = this.mostrarDeleteTeam[posLista-1];
-    this.mostrarDeleteTeam[posLista-1] = deleteAux;
-  }
+    this.mostrarAgregar[posLista] = this.mostrarAgregar[posLista+directionNumber];
+    this.mostrarAgregar[posLista+directionNumber] = agregarAux;
 
-  changePositionDown(posLista: number)
-  {
-    let listaAux = this.lista[posLista];
-    let videogameAux = this.videoGameList[posLista];
-    let agregarAux = this.mostrarAgregar[posLista];
-    let eliminarAux = this.mostrarEliminar[posLista];
-    let deleteAux = this.mostrarDeleteTeam[posLista];
+    this.mostrarEliminar[posLista] = this.mostrarEliminar[posLista+directionNumber];
+    this.mostrarEliminar[posLista+directionNumber] = eliminarAux;
 
-    this.lista[posLista] = this.lista[posLista+1];
-    this.lista[posLista+1] = listaAux;
-
-    this.videoGameList[posLista] = this.videoGameList[posLista+1];
-    this.videoGameList[posLista+1] = videogameAux;
-
-    this.mostrarAgregar[posLista] = this.mostrarAgregar[posLista+1];
-    this.mostrarAgregar[posLista+1] = agregarAux;
-
-    this.mostrarEliminar[posLista] = this.mostrarEliminar[posLista+1];
-    this.mostrarEliminar[posLista+1] = eliminarAux;
-
-    this.mostrarDeleteTeam[posLista] = this.mostrarDeleteTeam[posLista+1];
-    this.mostrarDeleteTeam[posLista+1] = deleteAux;
+    this.mostrarDeleteTeam[posLista] = this.mostrarDeleteTeam[posLista+directionNumber];
+    this.mostrarDeleteTeam[posLista+directionNumber] = deleteAux;
   }
 }
